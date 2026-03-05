@@ -1,0 +1,197 @@
+.orders-page {
+  padding: 32px 0 64px;
+}
+
+.orders-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-navy);
+  margin-bottom: 28px;
+}
+
+.order-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.order-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Header */
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.order-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light);
+}
+
+.order-short-id {
+  font-family: monospace;
+  font-size: 0.88rem;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.order-date {
+  font-size: 0.82rem;
+  color: var(--color-text-light);
+}
+
+.order-header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.order-total {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+}
+
+/* Status badges */
+.status-badge {
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.status-pending {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.status-processing {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.status-shipped {
+  background: #f3e5f5;
+  color: #6a1b9a;
+}
+
+.status-delivered {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* Stepper */
+.status-stepper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  min-width: 60px;
+}
+
+.stepper-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ddd;
+  border: 2px solid #ccc;
+  z-index: 1;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.stepper-step.active .stepper-dot {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.stepper-step.current .stepper-dot {
+  box-shadow: 0 0 0 3px var(--color-gold-light);
+}
+
+.stepper-line {
+  position: absolute;
+  top: 5px;
+  left: calc(50% + 6px);
+  right: calc(-50% + 6px);
+  height: 2px;
+  background: #ddd;
+  transition: var(--transition);
+}
+
+.stepper-line.active {
+  background: var(--color-gold);
+}
+
+.stepper-label {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.stepper-step.active .stepper-label {
+  color: var(--color-navy);
+}
+
+/* Item chips */
+.order-items-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.order-item-chip {
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #e0dbd4;
+}
+
+@media (max-width: 600px) {
+  .order-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stepper-label {
+    font-size: 0.62rem;
+  }
+}
