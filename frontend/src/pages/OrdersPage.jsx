@@ -36,8 +36,8 @@ export default function OrdersPage() {
     const clientId = getClientId()
     getOrders(clientId)
       .then((data) => {
-        const list = data.orders || data || []
-        list.sort((a, b) => new Date(b.createdAt || b.orderDate || 0) - new Date(a.createdAt || a.orderDate || 0))
+        const list = Array.isArray(data) ? data : []
+        list.sort((a, b) => new Date(b.created_at || b.createdAt || 0) - new Date(a.created_at || a.createdAt || 0))
         setOrders(list)
       })
       .catch(() => setError('Failed to load your orders.'))
@@ -63,7 +63,7 @@ export default function OrdersPage() {
           const orderId = order.id || order.orderId || order._id || '—'
           const shortId = String(orderId).slice(0, 8) + '…'
           const status = order.status || 'Pending'
-          const orderDate = order.createdAt || order.orderDate
+          const orderDate = order.created_at || order.createdAt || order.orderDate
           const items = order.items || order.orderItems || []
           const total = order.total || order.totalAmount || items.reduce((sum, item) => {
             const price = item.price ?? item.unitPrice ?? 0
@@ -92,7 +92,7 @@ export default function OrdersPage() {
               {items.length > 0 && (
                 <div className="order-items-compact">
                   {items.map((item, idx) => {
-                    const name = item.name || item.jewelry?.name || item.jewelryItem?.name || 'Jewelry Item'
+                    const name = item.name_snapshot || item.name || 'Jewelry Item'
                     const qty = item.qty || item.quantity || 1
                     return (
                       <span key={idx} className="order-item-chip">

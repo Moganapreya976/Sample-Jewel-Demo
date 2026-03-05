@@ -34,7 +34,7 @@ export default function HomePage() {
       if (maxPrice) params.maxPrice = maxPrice
       if (search) params.search = search
       const data = await getInventory(params)
-      setItems(data.items || data || [])
+      setItems(Array.isArray(data) ? data : [])
     } catch (err) {
       setError('Failed to load products. Please try again.')
     } finally {

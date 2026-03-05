@@ -20,7 +20,7 @@ export default function BagPage() {
     try {
       const clientId = getClientId()
       const data = await getBag(clientId)
-      setBagItems(data.items || data || [])
+      setBagItems(Array.isArray(data) ? data : [])
     } catch {
       setError('Failed to load your bag. Please try again.')
     } finally {
@@ -99,7 +99,7 @@ export default function BagPage() {
                 const price = item.price ?? item.unitPrice ?? item.jewelry?.price ?? 0
                 const name = item.name || item.jewelry?.name || 'Jewelry Item'
                 const material = item.material || item.jewelry?.material || ''
-                const imageUrl = `https://placehold.co/80x80/f8f4ef/c9a84c?text=${encodeURIComponent(name)}`
+                const imageUrl = item.image_url || item.imageUrl || `https://placehold.co/80x80/f8f4ef/c9a84c?text=${encodeURIComponent(name)}`
 
                 return (
                   <div key={id} className={`bag-item${updatingId === id ? ' bag-item--updating' : ''}`}>

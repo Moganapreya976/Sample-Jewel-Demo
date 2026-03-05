@@ -87,7 +87,7 @@ router.post('/', (req, res) => {
       db.prepare(`
         INSERT INTO orders (id, client_id, status, subtotal, tax, total, address, created_at, updated_at)
         VALUES (?, ?, 'PLACED', ?, ?, ?, ?, ?, ?)
-      `).run(orderId, clientId, subtotal, tax, total, address, now, now);
+      `).run(orderId, clientId, subtotal, tax, total, JSON.stringify(address), now, now);
 
       const insertOrderItem = db.prepare(`
         INSERT INTO order_items (id, order_id, jewelry_item_id, name_snapshot, price_snapshot, qty, line_total)

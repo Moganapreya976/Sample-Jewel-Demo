@@ -2,20 +2,21 @@ import { formatPrice, getStarRating } from '../utils.js'
 import './JewelryCard.css'
 
 function getAvailabilityInfo(item) {
-  const qty = item.quantity ?? item.stock_quantity ?? item.availableQty ?? 0
-  if (qty <= 0) return { label: 'Out of Stock', cls: 'out-of-stock' }
-  if (qty <= 3) return { label: 'Low Stock', cls: 'low-stock' }
+  // API returns is_available as 0/1
+  const available = item.is_available ?? item.isAvailable ?? item.available
+  if (available === 0 || available === false) return { label: 'Out of Stock', cls: 'out-of-stock' }
   return { label: 'In Stock', cls: 'in-stock' }
 }
 
 export default function JewelryCard({ item, onAddToBag }) {
   const availability = getAvailabilityInfo(item)
   const isOutOfStock = availability.cls === 'out-of-stock'
-  const imageUrl = `https://placehold.co/400x400/f8f4ef/c9a84c?text=${encodeURIComponent(item.name || 'Jewelry')}`
+  const imageUrl = item.image_url || item.imageUrl ||
+    `https://placehold.co/400x400/f8f4ef/c9a84c?text=${encodeURIComponent(item.name || 'Jewelry')}`
   const price = item.price ?? item.basePrice ?? 0
   const rating = item.rating ?? item.averageRating ?? 0
   const material = item.material ?? item.primaryMaterial ?? ''
-  const stone = item.stone ?? item.primaryStone ?? ''
+  const stone = item.stone_type ?? item.stone ?? item.primaryStone ?? ''
   const category = item.category ?? item.categoryName ?? ''
 
   return (
@@ -26,6 +27,9 @@ export default function JewelryCard({ item, onAddToBag }) {
           alt={item.name || 'Jewelry item'}
           className="card-image"
           loading="lazy"
+          onError={(e) => {
+            e.target.src = `https://placehold.co/400x400/f8f4ef/c9a84c?text=${encodeURIComponent(item.name || 'Jewelry')}`
+          }}
         />
         {isOutOfStock && <div className="card-oos-overlay">Out of Stock</div>}
         {category && <span className="card-category-tag">{category}</span>}

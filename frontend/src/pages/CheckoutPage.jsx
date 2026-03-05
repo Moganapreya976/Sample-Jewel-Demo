@@ -29,7 +29,7 @@ export default function CheckoutPage() {
   useEffect(() => {
     const clientId = getClientId()
     getBag(clientId)
-      .then((data) => setBagItems(data.items || data || []))
+      .then((data) => setBagItems(Array.isArray(data) ? data : []))
       .catch(() => {})
       .finally(() => setBagLoading(false))
   }, [])
@@ -80,7 +80,7 @@ export default function CheckoutPage() {
         zip: form.zip,
       }
       const orderItems = bagItems.map((item) => ({
-        jewelryItemId: item.jewelryItemId || item.id || item._id,
+        jewelryItemId: item.jewelry_item_id || item.jewelryItemId,
         qty: item.qty || item.quantity || 1,
       }))
       const result = await createOrder(clientId, orderItems, address)

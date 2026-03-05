@@ -9,7 +9,7 @@ export function BagProvider({ children }) {
   const refreshBag = useCallback(async (clientId) => {
     try {
       const data = await getBag(clientId)
-      const items = data.items || data || []
+      const items = Array.isArray(data) ? data : []
       const count = Array.isArray(items)
         ? items.reduce((sum, item) => sum + (item.qty || item.quantity || 1), 0)
         : 0

@@ -9,7 +9,12 @@ async function request(path, options = {}) {
     const errorBody = await res.text().catch(() => 'Unknown error')
     throw new Error(`API error ${res.status}: ${errorBody}`)
   }
-  return res.json()
+  const json = await res.json()
+  // Unwrap the standard { success, data } envelope
+  if (json && typeof json === 'object' && 'success' in json && 'data' in json) {
+    return json.data
+  }
+  return json
 }
 
 export function getInventory(params = {}) {

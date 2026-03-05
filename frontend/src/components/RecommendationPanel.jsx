@@ -24,7 +24,7 @@ export default function RecommendationPanel() {
       if (category && category !== 'All') preferences.category = category
       if (maxBudget) preferences.maxBudget = Number(maxBudget)
       const data = await getRecommendations(clientId, preferences)
-      setRecommendations(data.recommendations || data || [])
+      setRecommendations(Array.isArray(data) ? data : [])
     } catch (err) {
       setError('Could not load recommendations.')
     } finally {
@@ -99,7 +99,8 @@ export default function RecommendationPanel() {
           const price = item.price ?? item.basePrice ?? 0
           const itemId = item.id || item.jewelryItemId || item._id || idx
           const reason = rec.reason || ''
-          const imageUrl = `https://placehold.co/80x80/f8f4ef/c9a84c?text=${encodeURIComponent(item.name || 'J')}`
+          const imageUrl = item.image_url || item.imageUrl ||
+            `https://placehold.co/80x80/f8f4ef/c9a84c?text=${encodeURIComponent(item.name || 'J')}`
 
           return (
             <div key={itemId} className="rec-item">

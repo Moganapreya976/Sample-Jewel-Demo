@@ -20,7 +20,7 @@ export default function OrderConfirmationPage() {
   const tax = subtotal * TAX_RATE
   const total = passedTotal ?? (subtotal + tax)
 
-  const orderDate = order.createdAt || order.orderDate || new Date().toISOString()
+  const orderDate = order.created_at || order.createdAt || order.orderDate || new Date().toISOString()
 
   return (
     <div className="confirmation-page">
