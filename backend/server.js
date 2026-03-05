@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import rateLimit from 'express-rate-limit';
 
 // Initialise the database (runs schema creation & seeding) before routes load
 import './db.js';
@@ -12,18 +13,35 @@ import recommendationsRouter from './routes/recommendations.js';
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+// ── Rate limiters ─────────────────────────────────────────────────────────────
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: 'Too many requests, please try again later.' },
+});
+
+const writeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: 'Too many requests, please try again later.' },
+});
+
 // ── Middleware ────────────────────────────────────────────────────────────────
 app.use(cors());
 app.use(express.json());
 
 // ── Routes ────────────────────────────────────────────────────────────────────
-app.use('/api/inventory', inventoryRouter);
-app.use('/api/bag', bagRouter);
-app.use('/api/orders', ordersRouter);
-app.use('/api/recommendations', recommendationsRouter);
+app.use('/api/inventory', generalLimiter, inventoryRouter);
+app.use('/api/bag', writeLimiter, bagRouter);
+app.use('/api/orders', writeLimiter, ordersRouter);
+app.use('/api/recommendations', writeLimiter, recommendationsRouter);
 
 // Health check
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', generalLimiter, (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
